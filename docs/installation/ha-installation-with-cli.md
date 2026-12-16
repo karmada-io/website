@@ -14,7 +14,7 @@ availability (HA) configuration using the `karmadactl` CLI tool.
 
   :::note
 
-  For installing `karmadactl` command line tool refer to the [Installation of CLI Tools](/docs/next/installation/install-cli-tools#one-click-installation) guide.
+  For installing `karmadactl` command line tool refer to the [Installation of CLI Tools](./install-cli-tools.md#one-click-installation) guide.
 
   :::
 
@@ -22,7 +22,7 @@ availability (HA) configuration using the `karmadactl` CLI tool.
 
 There are two ways to install the Karmada in HA. The first way is to use an internal etcd
 cluster, and the second way is to use an external etcd cluster. You can learn more
-about this in the [high availability installation overview](/docs/next/installation/ha-installation).
+about this in the [high availability installation overview](./ha-installation.md).
 
 ### Installation using internal etcd
 
