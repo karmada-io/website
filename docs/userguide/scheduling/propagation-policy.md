@@ -1183,10 +1183,10 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
   placement:
-  clusterAffinity:
-    clusterNames:
-      - member1
-      - member2
+    clusterAffinity:
+      clusterNames:
+        - member1
+        - member2
 ```
 
 Removing `suspension` resumes synchronization to both clusters.
