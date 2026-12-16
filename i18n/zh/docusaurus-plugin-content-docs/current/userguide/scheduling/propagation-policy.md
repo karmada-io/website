@@ -1183,10 +1183,10 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
   placement:
-  clusterAffinity:
-    clusterNames:
-      - member1
-      - member2
+    clusterAffinity:
+      clusterNames:
+        - member1
+        - member2
 ```
 
 删除 `suspension` 会恢复对两个集群的同步。
