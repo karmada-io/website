@@ -524,7 +524,7 @@ metadata:
   name: myconfigmap
   #...
 data:
-  example: 1
+  example: "1"
 ```
 
 And there is an OverridePolicy with `overrideRules` as follows:
@@ -541,9 +541,9 @@ spec:
         plaintext:
           - path: /data/example
             operator: replace
-            value: 2
+            value: "2"
 ```
-This will `replace` data of the configmap from `example: 1` to `example: 2`.
+This will `replace` data of the configmap from `example: "1"` to `example: "2"`.
 
 After the policy is applied for `myconfigmap`, the configmap will be:
 ```yaml
@@ -553,7 +553,7 @@ metadata:
   name: myconfigmap
   #...
 data:
-  example: 2
+  example: "2"
 ```
 
 **Example 2: add/replace/remove container env for workloads when propagating resources to specific clusters.**
