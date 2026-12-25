@@ -1093,14 +1093,14 @@ Use the `karmadactl interpret` command to verify your `ResourceInterpreterCustom
 
 ```bash
 # Verify InterpretComponent operation
-karmadactl interpret -f workload.yaml \
+karmadactl interpret -f interpreter-customization.yaml \
   --operation=InterpretComponent \
-  --customization=interpreter-customization.yaml
+  --observed-file=workload.yaml
 
 # Verify other operations
-karmadactl interpret -f resource.yaml \
+karmadactl interpret -f interpreter-customization.yaml \
   --operation=InterpretReplica \
-  --customization=interpreter-customization.yaml
+  --observed-file=resource.yaml
 ```
 
 For more examples, see [karmadactl interpret documentation][8].
