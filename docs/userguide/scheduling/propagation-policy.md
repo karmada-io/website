@@ -1220,7 +1220,7 @@ This keeps the propagated Deployment running on `member1` even if the source is 
 
 ## SchedulePriority
 
-The `.spec.schedulePriority` field enables priority-based scheduling (currently in alpha stage, controlled by the `PriorityBasedScheduling` feature gate).
+The `.spec.schedulePriority` field configures priority-based scheduling, controlled by the `PriorityBasedScheduling` feature gate. This feature has been in **Beta** and enabled by default since v1.19.
 
 This allows specifying which PriorityClass to use for scheduling decisions:
 
@@ -1242,10 +1242,14 @@ spec:
         - member1
 ```
 
-This makes scheduling honor the Kubernetes PriorityClass `high-priority` when making placement decisions.
+This makes scheduling honor the Kubernetes PriorityClass `high-priority` when ordering workload bindings in the scheduling queue.
 
 :::note
 
-The `SchedulePriority` feature is alpha and may change in future releases. Preemption functionality is not yet available.
+Starting from v1.20, Priority-Based Preemptive Scheduling allows an eligible higher-priority workload to reclaim member-cluster capacity by evicting lower-priority workloads in the same namespace when capacity is insufficient.
+
+The PriorityClass referenced by `.spec.schedulePriority` controls whether the workload can initiate preemption through its `preemptionPolicy`: `PreemptLowerPriority` allows it, while `Never` prevents it. Workloads using `Never` can still be preempted.
+
+This Alpha feature is disabled by default. See [Preemptive Scheduling](./preemptive-scheduling) for enabling `PriorityBasedPreemptiveScheduling`, the required placement configuration, and limitations.
 
 :::
