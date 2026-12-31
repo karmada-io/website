@@ -39,6 +39,11 @@ title: 自定义资源解释器
 - Job(batch/v1)
 - Pod(v1)
 
+### InterpretPodSelector
+
+支持资源：
+- Deployment(apps/v1)
+
 ### ReviseReplica
 
 支持资源：
@@ -380,6 +385,22 @@ webhooks:
 [ReplicaResource][11] 描述了Karmada发现资源的副本以及资源需求的规则。它用于那些声明式工作负载类型（如 Deployment）的CRD资源。
 
 Kyverno的`ClusterPolicy`是一个规则的集合，它没有`.spec.replicas`或`.spec.template.spec.nodeSelector`这样的字段。因此这里不需要为`ClusterPolicy`实现`ReplicaResource`操作。
+
+#### PodSelector
+
+PodSelector 描述了 Karmada 发现资源所派生 Pod 的标签选择器的规则。它用于那些只有单个 Pod 模板、且副本数由 `ReplicaResource` 解析的 CRD 资源。
+
+脚本需要实现 `GetPodSelector` 函数，返回值与 `metav1.LabelSelector` 结构相同；无法识别 Pod 时返回 `nil`：
+
+```yaml
+podSelector:
+  luaScript: >
+    function GetPodSelector(desiredObj)
+      return desiredObj.spec.selector
+    end
+```
+
+Kyverno 的 `ClusterPolicy` 不会派生 Pod，因此这里不需要为 `ClusterPolicy` 实现 `PodSelector` 操作。
 
 #### ReplicaRevision
 

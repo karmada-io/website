@@ -70,6 +70,7 @@ The diagram below illustrates how different interpreter operations are applied t
 1. **ResourceTemplate ↔ ResourceBinding**: Replica interpretation phase
    - `InterpretReplica`: For single-component workloads
    - `InterpretComponent` (v1.16+): For multi-component workloads with the `MultiplePodTemplatesScheduling` feature gate
+   - `InterpretPodSelector` (v1.20+): For single-component workloads with the `PriorityBasedPreemptiveScheduling` feature gate
    - `AggregateStatus`: Collects status from member clusters back to control plane
 
 2. **ResourceBinding ↔ Work**: Resource scheduling phase
@@ -320,6 +321,17 @@ spec:
 
 > **Key Takeaway**: While `InterpretReplica` can work for multi-component workloads with custom estimation logic, `InterpretComponent` provides precise per-component resource tracking, leading to better scheduling decisions and resource utilization.
 
+### InterpretPodSelector
+
+**Purpose**: Discover the label selector that identifies the Pods derived from a **single-component** workload resource.
+
+**Use Cases**:
+- Let Karmada identify the Pods of a workload in member clusters, so that the workload can be selected as a victim in [preemptive scheduling](../scheduling/preemptive-scheduling.md)
+
+**Applicable Resources**: Workload resources with a single pod template, that is, those whose replicas are interpreted by `InterpretReplica` (Deployment and custom workload CRDs).
+
+**Return Values**: A label selector with the same schema as `metav1.LabelSelector`. The result is stored in the `spec.podSelector` field of the `ResourceBinding` or `ClusterResourceBinding`.
+
 ### ReviseReplica
 
 **Purpose**: Modify the replica count in the resource specification.
@@ -407,6 +419,11 @@ Supported resources:
 - StatefulSet (apps/v1)
 - Job (batch/v1)
 - Pod (v1)
+
+### InterpretPodSelector
+
+Supported resources:
+- Deployment (apps/v1)
 
 ### ReviseReplica
 
@@ -899,6 +916,27 @@ spec:
 > **Note**: The actual implementation includes advanced features like automatic TaskManager replica calculation. For the complete implementation, see the [thirdparty customization file](https://github.com/karmada-io/karmada/blob/master/pkg/resourceinterpreter/default/thirdparty/resourcecustomizations/flink.apache.org/v1beta1/FlinkDeployment/customizations.yaml).
 
 > **Note**: `componentResource` and `replicaResource` are mutually exclusive. Implement only one per resource type based on whether the resource has single or multiple pod templates.
+
+#### PodSelector
+
+PodSelector describes the rules for discovering the label selector that identifies the Pods derived from a resource. Useful for CRD resources with a single pod template whose replicas are discovered by `replicaResource`.
+
+**Lua Function Signature**:
+```lua
+function GetPodSelector(desiredObj)
+  -- Returns: podSelector (table, same schema as metav1.LabelSelector),
+  -- or nil if the Pods can not be identified
+end
+```
+
+**Example**:
+```yaml
+podSelector:
+  luaScript: >
+    function GetPodSelector(desiredObj)
+      return desiredObj.spec.selector
+    end
+```
 
 #### ReplicaRevision
 
