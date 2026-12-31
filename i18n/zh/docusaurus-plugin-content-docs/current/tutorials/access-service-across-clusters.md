@@ -183,7 +183,7 @@ spec:
 
 要从 `member2` 集群访问 `member1` 集群中的后端 Pod，请执行以下命令：
 ```sh
-$ karmadactl exec -C member2 curl-6894f46595-c75rc -it -- sh
+$ karmadactl exec --operation-scope=members --cluster=member2 curl-6894f46595-c75rc -it -- sh
 ~ $ curl http://nginx.default
 Hello, world!
 Version: 1.0.0

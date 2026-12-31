@@ -184,7 +184,7 @@ spec:
 
 To access the backend pods in the `member1` cluster from the `member2` cluster, execute the following command:
 ```sh
-$ karmadactl exec -C member2 curl-6894f46595-c75rc -it -- sh
+$ karmadactl exec --operation-scope=members --cluster=member2 curl-6894f46595-c75rc -it -- sh
 ~ $ curl http://nginx.default
 Hello, world!
 Version: 1.0.0
