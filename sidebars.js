@@ -37,6 +37,7 @@ module.exports = {
                 "tutorials/resource-migration",
                 "tutorials/access-service-across-clusters",
                 "tutorials/workload-rebalancer",
+                "tutorials/preemptive-scheduling",
                 {
                     type: "category",
                     label: "Progressive Rollout Strategies",
@@ -87,6 +88,7 @@ module.exports = {
                         "userguide/scheduling/cluster-resources",
                         "userguide/scheduling/workload-rebalancer",
                         "userguide/scheduling/priority-scheduling",
+                        "userguide/scheduling/preemptive-scheduling",
                         "userguide/scheduling/scheduling-overcommit-protection",
                     ],
                 },
