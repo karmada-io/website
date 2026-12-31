@@ -18,16 +18,16 @@ PropagationPolicy 通过 `PriorityClass` 引用来确定绑定的优先级，该
 - 优先级仅影响调度顺序，不影响 `placement` 决策。
 - 如果找不到 `PriorityClass`，则绑定创建 **失败**。
 - 若未指定 PriorityClass，默认优先级为 **0**。
-- 基于优先级的调度自 v1.13 版本引入，目前尚不支持抢占（未来计划支持）。
+- 基于优先级的调度自 v1.13 版本引入，并在 v1.19 版本升级为 **Beta**，默认启用。
 - 要使用该功能，请确保 [`karmada-scheduler`](../../reference/components/karmada-scheduler) 与 [`karmada-controller-manager`](../../reference/components/karmada-controller-manager) 均启用了 PriorityBasedScheduling 功能。
-- 此功能处于 **alpha** 阶段，未来版本可能会有所变动。
+- 从 v1.20 版本开始，启用单独的 Alpha 特性门控后，[抢占式调度](./preemptive-scheduling)可以驱逐低优先级工作负载以释放集群容量。
 
 ## 配置调度优先级示例
 
 假设您已有一个 Kubernetes PriorityClass 资源（apiVersion `scheduling.k8s.io/v1`），例如，名为 **high-priority-example**。
 
 ### 在 PropagationPolicy 中引用 PriorityClass
-在您的 PropagationPolicy 或 ClusterPropagationPolicy 中，通过设置 `schedulePriority` 字段来引用 PriorityClass。该字段包含两个子字段：`priorityClassSource` 和 `priorityClassName`。对于 Karmada v1.13，唯一支持的来源为 `KubePriorityClass`，这告诉 Karmada 在其集群中按名称查找 Kubernetes PriorityClass。`priorityClassName` 应与您创建的 PriorityClass 名称保持一致。例如，要为 PropagationPolicy 分配 **high-priority-example** PriorityClass：
+在您的 PropagationPolicy 或 ClusterPropagationPolicy 中，通过设置 `schedulePriority` 字段来引用 PriorityClass。该字段包含两个子字段：`priorityClassSource` 和 `priorityClassName`。目前支持的来源为 `KubePriorityClass`，这告诉 Karmada 在其集群中按名称查找 Kubernetes PriorityClass。`priorityClassName` 应与您创建的 PriorityClass 名称保持一致。例如，要为 PropagationPolicy 分配 **high-priority-example** PriorityClass：
 
 ```yaml
 apiVersion: policy.karmada.io/v1alpha1
@@ -72,6 +72,6 @@ kubectl --kubeconfig=<karmada-config> get resourcebinding -n default critical-ng
 
 ## 结论
 
-Karmada v1.13 中的优先级调度提供了一种基于重要性控制多集群工作负载调度顺序的机制。未来版本可能引入抢占式调度功能。
+优先级调度基于重要性控制多集群工作负载的调度顺序。如需允许高优先级工作负载通过驱逐低优先级工作负载来释放容量，请参见[抢占式调度](./preemptive-scheduling)。
 
-有关设计和路线图的更多详细信息，请参见 [绑定优先级与抢占提案](https://github.com/karmada-io/karmada/tree/master/docs/proposals/scheduling/binding-priority-preemption).
+有关设计和路线图的更多详细信息，请参见 [绑定优先级与抢占提案](https://github.com/karmada-io/karmada/tree/master/docs/proposals/scheduling/binding-priority-preemption)。

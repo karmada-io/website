@@ -1220,7 +1220,7 @@ spec:
 
 ## SchedulePriority(调度优先级)
 
-`.spec.schedulePriority` 字段启用基于优先级的调度(目前处于 alpha 阶段,由 `PriorityBasedScheduling` 功能门控制)。
+`.spec.schedulePriority` 字段用于配置基于优先级的调度，由 `PriorityBasedScheduling` 特性门控控制。该特性自 v1.19 起处于 **Beta** 阶段并默认启用。
 
 这允许指定用于调度决策的 PriorityClass:
 
@@ -1242,10 +1242,14 @@ spec:
         - member1
 ```
 
-这使调度在做出放置决策时遵守 Kubernetes PriorityClass `high-priority`。
+这使调度器在对调度队列中的工作负载绑定排序时，遵循 Kubernetes PriorityClass `high-priority`。
 
 :::note
 
-`SchedulePriority` 功能是 alpha 版本,可能在未来版本中更改。抢占功能尚不可用。
+从 v1.20 版本开始，基于优先级的抢占式调度允许符合条件的高优先级工作负载在容量不足时，通过驱逐同一命名空间中的低优先级工作负载来回收成员集群的容量。
+
+`.spec.schedulePriority` 引用的 PriorityClass 通过其 `preemptionPolicy` 控制工作负载能否发起抢占：`PreemptLowerPriority` 允许发起抢占，`Never` 则禁止。使用 `Never` 的工作负载仍可能被抢占。
+
+该 Alpha 特性默认关闭。关于如何启用 `PriorityBasedPreemptiveScheduling`、所需的调度配置以及使用限制，请参见[抢占式调度](./preemptive-scheduling)。
 
 :::
